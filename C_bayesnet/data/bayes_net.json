@@ -1,0 +1,481 @@
+{
+ "variables": {
+  "Sun": [
+   "high",
+   "low"
+  ],
+  "Rain": [
+   "yes",
+   "no"
+  ],
+  "Irrigation": [
+   "on",
+   "off"
+  ],
+  "SoilMoisture": [
+   "dry",
+   "normal",
+   "wet"
+  ],
+  "Disease": [
+   "yes",
+   "no"
+  ],
+  "Ripe": [
+   "unripe",
+   "ripe",
+   "overripe"
+  ],
+  "Colour": [
+   "green",
+   "yellow",
+   "red"
+  ],
+  "Sugar": [
+   "low",
+   "high"
+  ],
+  "LeafSpots": [
+   "yes",
+   "no"
+  ],
+  "Firmness": [
+   "soft",
+   "firm"
+  ]
+ },
+ "parents": {
+  "Sun": [],
+  "Rain": [],
+  "Irrigation": [],
+  "SoilMoisture": [
+   "Rain",
+   "Irrigation"
+  ],
+  "Disease": [
+   "SoilMoisture"
+  ],
+  "Ripe": [
+   "Sun",
+   "Disease"
+  ],
+  "Colour": [
+   "Ripe",
+   "Disease"
+  ],
+  "Sugar": [
+   "Ripe"
+  ],
+  "LeafSpots": [
+   "Disease"
+  ],
+  "Firmness": [
+   "Ripe",
+   "Disease"
+  ]
+ },
+ "cpts": {
+  "Sun": [
+   {
+    "parents": [],
+    "probs": {
+     "high": 0.6,
+     "low": 0.4
+    }
+   }
+  ],
+  "Rain": [
+   {
+    "parents": [],
+    "probs": {
+     "yes": 0.3,
+     "no": 0.7
+    }
+   }
+  ],
+  "Irrigation": [
+   {
+    "parents": [],
+    "probs": {
+     "on": 0.5,
+     "off": 0.5
+    }
+   }
+  ],
+  "SoilMoisture": [
+   {
+    "parents": [
+     "yes",
+     "on"
+    ],
+    "probs": {
+     "dry": 0.02,
+     "normal": 0.28,
+     "wet": 0.7
+    }
+   },
+   {
+    "parents": [
+     "yes",
+     "off"
+    ],
+    "probs": {
+     "dry": 0.05,
+     "normal": 0.55,
+     "wet": 0.4
+    }
+   },
+   {
+    "parents": [
+     "no",
+     "on"
+    ],
+    "probs": {
+     "dry": 0.1,
+     "normal": 0.7,
+     "wet": 0.2
+    }
+   },
+   {
+    "parents": [
+     "no",
+     "off"
+    ],
+    "probs": {
+     "dry": 0.6,
+     "normal": 0.38,
+     "wet": 0.02
+    }
+   }
+  ],
+  "Disease": [
+   {
+    "parents": [
+     "dry"
+    ],
+    "probs": {
+     "yes": 0.05,
+     "no": 0.95
+    }
+   },
+   {
+    "parents": [
+     "normal"
+    ],
+    "probs": {
+     "yes": 0.1,
+     "no": 0.9
+    }
+   },
+   {
+    "parents": [
+     "wet"
+    ],
+    "probs": {
+     "yes": 0.4,
+     "no": 0.6
+    }
+   }
+  ],
+  "Ripe": [
+   {
+    "parents": [
+     "high",
+     "no"
+    ],
+    "probs": {
+     "unripe": 0.2,
+     "ripe": 0.65,
+     "overripe": 0.15
+    }
+   },
+   {
+    "parents": [
+     "high",
+     "yes"
+    ],
+    "probs": {
+     "unripe": 0.35,
+     "ripe": 0.35,
+     "overripe": 0.3
+    }
+   },
+   {
+    "parents": [
+     "low",
+     "no"
+    ],
+    "probs": {
+     "unripe": 0.5,
+     "ripe": 0.45,
+     "overripe": 0.05
+    }
+   },
+   {
+    "parents": [
+     "low",
+     "yes"
+    ],
+    "probs": {
+     "unripe": 0.6,
+     "ripe": 0.25,
+     "overripe": 0.15
+    }
+   }
+  ],
+  "Colour": [
+   {
+    "parents": [
+     "unripe",
+     "no"
+    ],
+    "probs": {
+     "green": 0.85,
+     "yellow": 0.13,
+     "red": 0.02
+    }
+   },
+   {
+    "parents": [
+     "unripe",
+     "yes"
+    ],
+    "probs": {
+     "green": 0.7,
+     "yellow": 0.25,
+     "red": 0.05
+    }
+   },
+   {
+    "parents": [
+     "ripe",
+     "no"
+    ],
+    "probs": {
+     "green": 0.05,
+     "yellow": 0.25,
+     "red": 0.7
+    }
+   },
+   {
+    "parents": [
+     "ripe",
+     "yes"
+    ],
+    "probs": {
+     "green": 0.15,
+     "yellow": 0.5,
+     "red": 0.35
+    }
+   },
+   {
+    "parents": [
+     "overripe",
+     "no"
+    ],
+    "probs": {
+     "green": 0.02,
+     "yellow": 0.18,
+     "red": 0.8
+    }
+   },
+   {
+    "parents": [
+     "overripe",
+     "yes"
+    ],
+    "probs": {
+     "green": 0.05,
+     "yellow": 0.55,
+     "red": 0.4
+    }
+   }
+  ],
+  "Sugar": [
+   {
+    "parents": [
+     "unripe"
+    ],
+    "probs": {
+     "low": 0.9,
+     "high": 0.1
+    }
+   },
+   {
+    "parents": [
+     "ripe"
+    ],
+    "probs": {
+     "low": 0.25,
+     "high": 0.75
+    }
+   },
+   {
+    "parents": [
+     "overripe"
+    ],
+    "probs": {
+     "low": 0.1,
+     "high": 0.9
+    }
+   }
+  ],
+  "LeafSpots": [
+   {
+    "parents": [
+     "yes"
+    ],
+    "probs": {
+     "yes": 0.8,
+     "no": 0.2
+    }
+   },
+   {
+    "parents": [
+     "no"
+    ],
+    "probs": {
+     "yes": 0.05,
+     "no": 0.95
+    }
+   }
+  ],
+  "Firmness": [
+   {
+    "parents": [
+     "unripe",
+     "no"
+    ],
+    "probs": {
+     "soft": 0.05,
+     "firm": 0.95
+    }
+   },
+   {
+    "parents": [
+     "unripe",
+     "yes"
+    ],
+    "probs": {
+     "soft": 0.15,
+     "firm": 0.85
+    }
+   },
+   {
+    "parents": [
+     "ripe",
+     "no"
+    ],
+    "probs": {
+     "soft": 0.3,
+     "firm": 0.7
+    }
+   },
+   {
+    "parents": [
+     "ripe",
+     "yes"
+    ],
+    "probs": {
+     "soft": 0.55,
+     "firm": 0.45
+    }
+   },
+   {
+    "parents": [
+     "overripe",
+     "no"
+    ],
+    "probs": {
+     "soft": 0.9,
+     "firm": 0.1
+    }
+   },
+   {
+    "parents": [
+     "overripe",
+     "yes"
+    ],
+    "probs": {
+     "soft": 0.95,
+     "firm": 0.05
+    }
+   }
+  ]
+ },
+ "utility": [
+  {
+   "decision": "harvest",
+   "Ripe": "unripe",
+   "Disease": "no",
+   "U": -20
+  },
+  {
+   "decision": "harvest",
+   "Ripe": "ripe",
+   "Disease": "no",
+   "U": 40
+  },
+  {
+   "decision": "harvest",
+   "Ripe": "overripe",
+   "Disease": "no",
+   "U": 10
+  },
+  {
+   "decision": "harvest",
+   "Ripe": "unripe",
+   "Disease": "yes",
+   "U": -30
+  },
+  {
+   "decision": "harvest",
+   "Ripe": "ripe",
+   "Disease": "yes",
+   "U": 5
+  },
+  {
+   "decision": "harvest",
+   "Ripe": "overripe",
+   "Disease": "yes",
+   "U": -10
+  },
+  {
+   "decision": "wait",
+   "Ripe": "unripe",
+   "Disease": "no",
+   "U": 10
+  },
+  {
+   "decision": "wait",
+   "Ripe": "ripe",
+   "Disease": "no",
+   "U": 5
+  },
+  {
+   "decision": "wait",
+   "Ripe": "overripe",
+   "Disease": "no",
+   "U": -25
+  },
+  {
+   "decision": "wait",
+   "Ripe": "unripe",
+   "Disease": "yes",
+   "U": -5
+  },
+  {
+   "decision": "wait",
+   "Ripe": "ripe",
+   "Disease": "yes",
+   "U": -10
+  },
+  {
+   "decision": "wait",
+   "Ripe": "overripe",
+   "Disease": "yes",
+   "U": -30
+  }
+ ],
+ "probe_cost": 2
+}
